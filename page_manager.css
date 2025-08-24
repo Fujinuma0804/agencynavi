@@ -1,0 +1,290 @@
+/**
+ * Member Page Manager - Admin Styles
+ */
+
+.member-page-manager-container {
+    max-width: 1200px;
+    margin: 20px 0;
+}
+
+.settings-section {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    padding: 20px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.settings-section h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0073aa;
+    color: #23282d;
+    font-size: 18px;
+}
+
+.settings-section h3 {
+    margin-top: 0;
+    color: #444;
+    font-size: 16px;
+}
+
+.role-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.role-checkbox {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.role-checkbox:hover {
+    background: #f0f0f0;
+    border-color: #0073aa;
+}
+
+.role-checkbox input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.role-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.page-list {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    background: #fafafa;
+    margin-top: 15px;
+}
+
+.page-checkbox {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.page-checkbox:hover {
+    background: #f8f9fa;
+    border-color: #0073aa;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.page-checkbox input[type="checkbox"] {
+    margin-right: 12px;
+    transform: scale(1.1);
+}
+
+.page-title {
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+}
+
+.page-slug {
+    color: #666;
+    font-size: 12px;
+    font-family: monospace;
+    background: #f0f0f0;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quick-actions .button {
+    margin: 0;
+}
+
+.status-overview {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.status-overview h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0073aa;
+    color: #23282d;
+    font-size: 18px;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    border-left: 4px solid #0073aa;
+}
+
+.status-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.status-value {
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.status-value.enabled {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-value.disabled {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Form styling improvements */
+.form-table th {
+    width: 200px;
+    padding: 20px 10px 20px 0;
+}
+
+.form-table td {
+    padding: 15px 10px;
+}
+
+.form-table input[type="checkbox"] {
+    transform: scale(1.2);
+    margin-right: 8px;
+}
+
+.form-table select {
+    min-width: 200px;
+}
+
+.form-table textarea {
+    min-height: 80px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .role-checkboxes {
+        grid-template-columns: 1fr;
+    }
+    
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-actions {
+        flex-direction: column;
+    }
+    
+    .quick-actions .button {
+        width: 100%;
+    }
+    
+    .form-table th,
+    .form-table td {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+    }
+    
+    .form-table th {
+        border-bottom: none;
+        padding-bottom: 5px;
+    }
+}
+
+/* Animation for section transitions */
+.allowed-pages-section,
+.restricted-pages-section {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.allowed-pages-section.hide,
+.restricted-pages-section.hide {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* Custom checkbox styling */
+.page-checkbox input[type="checkbox"]:checked + .page-title {
+    color: #0073aa;
+    font-weight: 600;
+}
+
+.role-checkbox input[type="checkbox"]:checked + .role-name {
+    color: #0073aa;
+    font-weight: 600;
+}
+
+/* Loading states */
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Success/Error message styling */
+.notice {
+    margin: 20px 0;
+}
+
+.notice-success {
+    border-left-color: #46b450;
+}
+
+.notice-error {
+    border-left-color: #dc3232;
+}
+
+/* Hover effects for interactive elements */
+.button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.page-checkbox:hover .page-title {
+    color: #0073aa;
+}
+
+.role-checkbox:hover .role-name {
+    color: #0073aa;
+} 
