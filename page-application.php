@@ -20,7 +20,6 @@ get_template_part( 'template-parts/breadcrumb' );
         // Fallback for reCAPTCHA loading issues
         window.onload = function() {
             if (typeof grecaptcha === 'undefined') {
-                console.log('reCAPTCHA failed to load, trying alternative method');
                 // Try alternative loading method
                 var script = document.createElement('script');
                 script.src = 'https://www.google.com/recaptcha/api.js?hl=en&onload=onRecaptchaLoad&render=explicit';
@@ -33,7 +32,7 @@ get_template_part( 'template-parts/breadcrumb' );
         function onRecaptchaLoad() {
             if (typeof grecaptcha !== 'undefined') {
                 grecaptcha.render('recaptcha-container', {
-                    'sitekey': '6Ldq1J4rAAAAAPjzyVHxSqbQZHPEkUwLZb1PZPG8'
+                    'sitekey': '6LdRE6wrAAAAAFvTPjM2jbeidJtuY8QttzsJPEFk'
                 });
             }
         }
@@ -237,7 +236,7 @@ get_template_part( 'template-parts/breadcrumb' );
 
             <!-- reCAPTCHA -->
             <div class="form-group">
-                <div id="recaptcha-container" class="g-recaptcha" data-sitekey="6Ldq1J4rAAAAAPjzyVHxSqbQZHPEkUwLZb1PZPG8"></div>
+                <div id="recaptcha-container" class="g-recaptcha" data-sitekey="6LdRE6wrAAAAAFvTPjM2jbeidJtuY8QttzsJPEFk"></div>
                 <div id="recaptcha-error" class="error" style="color: #dc3545; font-size: 12px; margin-top: 5px;"></div>
                 <div id="recaptcha-loading" style="color: #666; font-size: 12px; margin-top: 5px; display: none;">
                     Loading reCAPTCHA... If this takes too long, please refresh the page.
@@ -315,7 +314,6 @@ get_template_part( 'template-parts/breadcrumb' );
 
         // Handle form submission
         document.getElementById('applicationForm').addEventListener('submit', function(e) {
-            console.log('Form submission started');
             e.preventDefault();
             
             // Clear previous messages
@@ -395,7 +393,6 @@ get_template_part( 'template-parts/breadcrumb' );
                     hasError = true;
                 }
             } catch (error) {
-                console.error('reCAPTCHA error:', error);
                 document.getElementById('recaptcha-error').textContent = currentLang === 'jp' ? 'reCAPTCHAエラーが発生しました。ページを更新してください。' : 'reCAPTCHA error occurred. Please refresh the page.';
                 hasError = true;
             }
@@ -406,7 +403,6 @@ get_template_part( 'template-parts/breadcrumb' );
             }
             
             if (hasError) {
-                console.log('Validation errors found, stopping submission');
                 return;
             }
             
@@ -425,17 +421,14 @@ get_template_part( 'template-parts/breadcrumb' );
             }
             
             // Submit via AJAX
-            console.log('Submitting via AJAX to:', '<?php echo admin_url('admin-ajax.php'); ?>');
             fetch('<?php echo admin_url('admin-ajax.php'); ?>', {
                 method: 'POST',
                 body: formData
             })
             .then(response => {
-                console.log('Response status:', response.status);
                 return response.text();
             })
             .then(data => {
-                console.log('Response data:', data);
                 if (data.includes('success:')) {
                     showSuccess(data.replace('success:', '').trim());
                     // Reset form after successful submission
@@ -460,7 +453,6 @@ get_template_part( 'template-parts/breadcrumb' );
                 }
             })
             .catch(error => {
-                console.error('Fetch error:', error);
                 showError(currentLang === 'jp' ? 'エラーが発生しました。もう一度お試しください。' : 'An error occurred. Please try again.');
             })
             .finally(() => {
@@ -531,5 +523,4 @@ get_template_part( 'template-parts/breadcrumb' );
 
     </section>
 <?php get_footer(); ?>
-</html> 
-
+</html>

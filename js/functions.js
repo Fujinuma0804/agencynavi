@@ -380,44 +380,6 @@ jQuery(function($){
 	    if (typeof widgetcart != 'undefined' && !$('#wgct_alert').length) {
 			$('body').append('<div id="wgct_alert"></div>');
 		}
-
-		// Hamburger Menu Functionality
-		const hamburgerBtn = document.getElementById('hamburger-btn');
-		const mobileNav = document.getElementById('mobile-nav');
-		const body = document.body;
-		
-		if (hamburgerBtn && mobileNav) {
-			// Create overlay
-			const overlay = document.createElement('div');
-			overlay.className = 'mobile-nav-overlay';
-			body.appendChild(overlay);
-			
-			// Toggle menu function
-			function toggleMenu() {
-				hamburgerBtn.classList.toggle('active');
-				mobileNav.classList.toggle('active');
-				overlay.classList.toggle('active');
-				body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
-			}
-			
-			// Event listeners
-			hamburgerBtn.addEventListener('click', toggleMenu);
-			overlay.addEventListener('click', toggleMenu);
-			
-			// Close menu on escape key
-			document.addEventListener('keydown', function(e) {
-				if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
-					toggleMenu();
-				}
-			});
-			
-			// Close menu on window resize if screen becomes larger
-			window.addEventListener('resize', function() {
-				if (window.innerWidth > 1000 && mobileNav.classList.contains('active')) {
-					toggleMenu();
-				}
-			});
-		}
 	});
 
 	/**

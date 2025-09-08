@@ -5436,9 +5436,9 @@ body.admin-bar.l-header__fix--mobile .is-header-fixed .p-header-view-cart {
 /* footer widget */
 .p-footer-widget-area .p-widget {
 	font-size: 12px;
-	margin: 0;
+	margin-right: 50px;
 	padding: 25px 0;
-	width: 30%;
+	width: auto !important;
 }
 
 .p-footer-widget-area .p-widget.widget_nav_menu,
@@ -7612,7 +7612,7 @@ body.admin-bar.l-header__fix--mobile .is-header-fixed .p-header-view-cart {
 }
 
 .p-entry__body h4 {
-	font-size: 160%;
+	font-size: 30px!important;
 	background-color: #42210b; /* Dark brown background */
 	color: #ffffff; /* White text */
 	font-weight: bold;
@@ -7625,7 +7625,7 @@ body.admin-bar.l-header__fix--mobile .is-header-fixed .p-header-view-cart {
 }
 
 .p-entry__body h5 {
-	font-size: 150%;
+	font-size: 25px!important;
 	font-weight: bold;
 	color: #000000; /* Black text */
 	width: 100%;
@@ -8694,5 +8694,78 @@ screen and (-ms-high-contrast: none) {
     .p-global-nav__item-custom {
         display: none !important;
     }
+}
+
+/* footer image links layout */
+.footer-image {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 20px;
+	margin-block: auto;
+}
+.footer-image > div {
+	width: calc(33.333% - 13.333px);
+	max-width: 250px;
+}
+.footer-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+#footer-image-links {
+	display: flex;
+	justify-content: start;
+	flex-wrap: nowrap;
+}
+@media only screen and (max-width: 991px) {
+	.footer-image {
+		gap: 12px;
+		margin-block: auto;
+	}
+	.footer-image > div {
+		width: calc(50% - 6px) !important;
+	}
+}
+@media only screen and (max-width: 768px) {
+	.footer-image {
+		flex-wrap: nowrap;
+		flex-direction: column;
+	}
+	#footer-image-links {
+		flex-direction: column;
+	}
+	.footer-image > div {
+		width: 80% !important;
+		margin-inline: auto;
+	}
+	.p-widget-footer {
+		text-align: center;
+	}
+	.p-footer-widget-area .p-widget {
+		margin-right: 0px;
+	}
+}
+
+/* footer image hover animation */
+.footer-image a {
+	display: block;
+	overflow: hidden;
+}
+.footer-image img {
+	transition: transform 0.35s ease, filter 0.35s ease;
+	will-change: transform;
+}
+.footer-image a:hover img,
+.footer-image a:focus-visible img {
+	transform: scale(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+	.footer-image img {
+		transition: none;
+	}
+	.footer-image a:hover img,
+	.footer-image a:focus-visible img {
+		transform: none;
+	}
 }
 

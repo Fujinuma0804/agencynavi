@@ -124,9 +124,15 @@ $roles = wp_roles()->roles;
                             <?php echo esc_html(ucfirst($user->roles[0])); ?>
                         <?php endif; ?>
                     </td>
-                    <td style="padding:18px;">
-                        <?php echo esc_html( get_user_meta($user->ID, 'account_activation_date', true) ?: '—' ); ?>
-                    </td>
+                    					<td style="padding:18px;">
+						<?php 
+							$reg = get_user_meta($user->ID, 'account_registration_date', true);
+							if ( empty($reg) ) {
+								$reg = ! empty($user->user_registered) ? date('Y-m-d', strtotime($user->user_registered)) : '—';
+							}
+							echo esc_html( $reg );
+						?>
+					</td>
                     <td style="padding:18px;">
                         <input type="date" class="exp-date" data-user-id="<?php echo esc_attr($user->ID); ?>" value="<?php echo esc_attr( get_user_meta($user->ID, 'account_expiration', true) ); ?>" style="padding:6px 8px;border:1px solid #ccc;border-radius:4px;" />
                         <button type="button" class="save-exp" data-user-id="<?php echo esc_attr($user->ID); ?>" style="margin-top:6px;padding:6px 10px;background:#42210b;color:#fff;border:none;border-radius:4px;">Save</button>

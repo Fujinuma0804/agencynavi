@@ -44,6 +44,7 @@ if ( get_bloginfo( 'description' ) || is_welcart_active() ) :
 					<?php if (current_user_can('administrator')): ?>
 						<a href="<?php echo site_url();?>/user">User Management |</a>
 						<a href="<?php echo site_url();?>/email_manager">Email Management |</a>
+						
 						<a href="<?php echo site_url();?>/update_data">Update Data |</a>
 					<?php endif; ?>
 					<?php if ( ! current_user_can('administrator') ): ?>

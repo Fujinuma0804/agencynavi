@@ -141,4 +141,4 @@ function setLang(lang){
 document.addEventListener('DOMContentLoaded', function(){ setLang('en'); });
 </script>
 
-<?php get_footer(); ?> 
+<?php get_footer(); ?>

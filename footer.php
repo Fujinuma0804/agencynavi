@@ -101,17 +101,35 @@ if ( preg_match_all( '/<div class="(p-widget .*?)"/', $footer_widget_html, $matc
 }
 ?>
 	<div id="js-footer-widget" class="<?php echo esc_attr( $footer_widget_area_class ); ?>">
-		<div class="p-footer-widget-area__inner l-inner">
+		<div class="p-footer-widget-area__inner l-inner" id="footer-image-links">
 <?php
 	echo $footer_widget_html;
 ?>
+			<div class="footer-image">
+				<div>
+					<a href="https://www.agencynavi.com/about/">
+						<img src="<?php echo get_template_directory_uri(); ?>/img/about.png" alt="about">
+					</a>
+				</div>
+				<div>
+					<a href="https://www.agencynavi.com/compliance-sources/">
+						<img src="<?php echo get_template_directory_uri(); ?>/img/c-sources.png" alt="c-sources">
+					</a>
+				</div>
+				<div>
+					<a href="https://www.agencynavi.com/about/faq/">
+						<img src="<?php echo get_template_directory_uri(); ?>/img/faq.png" alt="faq">
+					</a>
+				</div>				
+			</div>
 		</div>
 	</div>
 	<div class="p-copyright">
 		<div class="l-inner">
-			<p>Copyright &copy;<span class="u-hidden-xs"> <?php echo date( 'Y',current_time( 'timestamp', 0 ) ); ?></span> 株式会社先読. All Rights Reserved.</p>
+			<p>Copyright &copy;<span class="u-hidden-xs"> <?php echo date( 'Y',current_time( 'timestamp', 0 ) ); ?></span> Sakiyomi Co., Ltd. All Rights Reserved.</p>
 		</div>
 	</div>
+	
 <?php
 if ( is_mobile() && 'type3' !== $dp_options['footer_bar_display'] ) :
 	get_template_part( 'template-parts/footer-bar' );

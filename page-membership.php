@@ -26,7 +26,7 @@ get_template_part( 'template-parts/breadcrumb' );
 
     <ul class="features">
       <li data-en="Organized list of public law databases and official gazettes from countries around the world!"
-          data-jp="世界各国の公法データベースと官報を整理したリストが閲覧可能です。">
+          data-jp="世界各国の法令データベースと官報、行政当局一覧サイトを整理したリストが閲覧可能です。">
         Organized list of public law databases and official gazettes from countries around the world!
       </li>
       <li data-en="Information is checked and updated every six months!"
@@ -41,7 +41,7 @@ get_template_part( 'template-parts/breadcrumb' );
 
     <h3 style="text-align:center" data-en="Membership fee" data-jp="会員料金" >Membership fee</h3>
     <div class="fee-box">
-      <div class="fee-item">$ 100 USD</div>
+      <div class="fee-item">$ 300 USD</div>
       <div class="fee-item" data-en="Yearly" data-jp="年間">Yearly</div>
     </div>
 
@@ -58,7 +58,7 @@ get_template_part( 'template-parts/breadcrumb' );
         Credit card / Paypal / Bank transfer
       </li>
       <li data-en="After applying for membership registration, please make payment according to the instructions in the automatic reply email."
-          data-jp="会員登録申請後、自動返信メールの指示に従って支払いを行う。">
+          data-jp="会員登録申請後、自動返信メールの案内に従ってお支払いが必要となります。">
         After applying for membership registration, please make payment according to the instructions in the automatic reply email.
       </li>
     </ul>
@@ -70,7 +70,7 @@ get_template_part( 'template-parts/breadcrumb' );
         Your account will be activated once payment has been confirmed.
       </li>
       <li data-en="Activation will take 1-2 business days."
-          data-jp="有効化には通常には1-2営業日要します。">
+          data-jp="有効化には通常1-2営業日要します。">
         Activation will take 1-2 business days.
       </li>
     </ul>
@@ -90,7 +90,7 @@ get_template_part( 'template-parts/breadcrumb' );
         If you pay by credit card, payment will be automatically processed every year.
       </li>
       <li data-en="If you pay by PayPal or bank transfer, you will need to process your payment every year for renewal."
-          data-jp="PayPalまたは銀行振込でお支払いの場合は、1年ごとに更新手続きを行う必要があります。">
+          data-jp="PayPalまたは銀行振込でお支払いの場合は、1年ごとに更新手続き（お支払対応）を行う必要があります。">
         If you pay by PayPal or bank transfer, you will need to process your payment every year for renewal.
       </li>
     </ul>
