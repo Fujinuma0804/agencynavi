@@ -1324,7 +1324,7 @@ function handle_application_submission() {
         $sig = wp_hash($token);
         $approve_url = admin_url('admin-ajax.php?action=approve_application&token=' . $token . '&sig=' . $sig);
 
-        $admin_email = 'alert@sakiyomi.co.jp';
+        $admin_email = array('alert@sakiyomi.co.jp','goldentime0719@gmail.com');
         $admin_subject = '【AgencyNavi】新しい申込（承認が必要）';
         $admin_message = "新しい申込がありました。以下のリンクから承認してください。\n\n";
         $admin_message .= "承認リンク: {$approve_url}\n\n";
@@ -1391,7 +1391,7 @@ function handle_application_submission() {
         update_user_meta($user_id, 'account_registration_date', date('Y-m-d', $registered_ts));
         $default_exp_ts = strtotime('+1 year', $registered_ts);
         update_user_meta($user_id, 'account_expiration', date('Y-m-d', $default_exp_ts));
-        
+
         // Update current_user for the rest of the function
         $current_user = $user;
     }
@@ -1406,111 +1406,111 @@ function handle_application_submission() {
 
     // Send email to user and admin (only for logged-in flow; non-logged-in flow already sent before creation)
     if ($is_logged_in) {
-        $user_subject = $lang === 'jp' ? '【AgencyNavi】申込ありがとうございます' : '【AgencyNavi】Thank you for your application';
-        
-        $template_suffix = $lang === 'jp' ? 'application_submission_jp' : 'application_submission_en';
-        $email_variables = array(
-            'full_name' => $full_name,
-            'organization_name' => $organization_name,
-            'email' => $email,
-            'username' => $username,
-            'payment_method' => $payment_method
-        );
-        
-        $user_email_sent = send_custom_email($email, $user_subject, $template_suffix, $email_variables);
-        
-        // If custom email fails, send fallback email
-        if (!$user_email_sent) {
-            if ($lang === 'jp') {
-                $fallback_message = "{$full_name} 様\n\n";
-                $fallback_message .= "Compliance Source(C Source)サービスの申込ありがとうございます。\n\n";
-                $fallback_message .= "アカウントの有効化のために、以下の案内にしたがって、お支払い手続きをお願い致します。\n\n";
-                if ($payment_method === 'credit_card') {
-                    $fallback_message .= "＜クレジットカード払いの方へ＞\n";
-                    $fallback_message .= "こちらのリンクからお支払いをお願い致します。\n";
-                    $fallback_message .= "https://buy.stripe.com/5kQ14n9gE9kqf1j3835gd3J\n\n";
-                } elseif ($payment_method === 'paypal') {
-                    $fallback_message .= "＜Paypal支払の方へ＞\n";
-                    $fallback_message .= "こちらのリンクからお支払いをお願い致します。\n";
-                    $fallback_message .= "https://www.paypal.com/ncp/payment/MNRME3WCL33KW\n\n";
-                } else {
-                    $fallback_message .= "＜銀行振込の場合＞\n";
-                    $fallback_message .= "下記口座にお振込みください。\n";
-                    $fallback_message .= "お振込み手数料はご負担ください。\n";
-                    $fallback_message .= "-----------------------------------------------------------------------------\n";
-                    $fallback_message .= "金融機関名：三菱UFJ銀行 (code:0005)\n";
-                    $fallback_message .= "支店：福生支店　(code:316)\n";
-                    $fallback_message .= "口座：普通 0404005\n";
-                    $fallback_message .= "名義：カ）サキヨミ\n";
-                    $fallback_message .= "-----------------------------------------------------------------------------\n\n";
-                }
+    $user_subject = $lang === 'jp' ? '【AgencyNavi】申込ありがとうございます' : '【AgencyNavi】Thank you for your application';
+    
+    $template_suffix = $lang === 'jp' ? 'application_submission_jp' : 'application_submission_en';
+    $email_variables = array(
+        'full_name' => $full_name,
+        'organization_name' => $organization_name,
+        'email' => $email,
+        'username' => $username,
+        'payment_method' => $payment_method
+    );
+    
+    $user_email_sent = send_custom_email($email, $user_subject, $template_suffix, $email_variables);
+    
+    // If custom email fails, send fallback email
+    if (!$user_email_sent) {
+        if ($lang === 'jp') {
+            $fallback_message = "{$full_name} 様\n\n";
+            $fallback_message .= "Compliance Source(C Source)サービスの申込ありがとうございます。\n\n";
+            $fallback_message .= "アカウントの有効化のために、以下の案内にしたがって、お支払い手続きをお願い致します。\n\n";
+            if ($payment_method === 'credit_card') {
+                $fallback_message .= "＜クレジットカード払いの方へ＞\n";
+                $fallback_message .= "こちらのリンクからお支払いをお願い致します。\n";
+                $fallback_message .= "https://buy.stripe.com/5kQ14n9gE9kqf1j3835gd3J\n\n";
+            } elseif ($payment_method === 'paypal') {
+                $fallback_message .= "＜Paypal支払の方へ＞\n";
+                $fallback_message .= "こちらのリンクからお支払いをお願い致します。\n";
+                $fallback_message .= "https://www.paypal.com/ncp/payment/MNRME3WCL33KW\n\n";
             } else {
-                $fallback_message = "Dear {$full_name}\n\n";
-                $fallback_message .= "Thank you for applying for the Compliance Source (C Source) service.\n\n";
-                $fallback_message .= "To activate your account, please follow the instructions below to complete the payment process.\n\n";
-                if ($payment_method === 'credit_card') {
-                    $fallback_message .= "＜For credit card payments＞\n";
-                    $fallback_message .= "Please make your payment via this link.\n";
-                    $fallback_message .= "https://buy.stripe.com/fZueVddwU54a8CVbEz5gd3I\n\n";
-                } elseif ($payment_method === 'paypal') {
-                    $fallback_message .= "＜For PayPal payments＞\n";
-                    $fallback_message .= "Please make your payment via this link.\n";
-                    $fallback_message .= "https://www.paypal.com/ncp/payment/MNRME3WCL33KW\n\n";
-                } else {
-                    $fallback_message .= "＜For bank transfer payments＞\n";
-                    $fallback_message .= "Please make payment to the following account.\n";
-                    $fallback_message .= "All fees associated with the payment will be your responsibility.\n";
-                    $fallback_message .= "-----------------------------------------------------------------------------\n";
-                    $fallback_message .= "Wire To: The Shoko Chukin Bank,Ltd. HACHIOJI OFFICE\n";
-                    $fallback_message .= "（SWIFT code : SKCKJPJT) (Bank : 2004) (Branch : 132)\n";
-                    $fallback_message .= "Account Number: 1106171\n";
-                    $fallback_message .= "Name of Account: SAKIYOMI CO., LTD\n";
-                    $fallback_message .= "-----------------------------------------------------------------------------\n\n";
-                }
+                $fallback_message .= "＜銀行振込の場合＞\n";
+                $fallback_message .= "下記口座にお振込みください。\n";
+                $fallback_message .= "お振込み手数料はご負担ください。\n";
+                $fallback_message .= "-----------------------------------------------------------------------------\n";
+                $fallback_message .= "金融機関名：三菱UFJ銀行 (code:0005)\n";
+                $fallback_message .= "支店：福生支店　(code:316)\n";
+                $fallback_message .= "口座：普通 0404005\n";
+                $fallback_message .= "名義：カ）サキヨミ\n";
+                $fallback_message .= "-----------------------------------------------------------------------------\n\n";
             }
-            $user_headers = array('Content-Type: text/plain; charset=UTF-8');
-            $user_email_sent = wp_mail($email, $user_subject, $fallback_message, $user_headers);
-        }
-        
-        // Send notification email to admin
-        $admin_email = 'alert@sakiyomi.co.jp';
-        $admin_subject = '【AgencyNavi】新しい申込がありました';
-        $admin_message = "新しい申込がありました。\n\n";
-        $admin_message .= "申請者: {$full_name}\n";
-        $admin_message .= "組織名: {$organization_name}\n";
-        $admin_message .= "所属・部署: {$department}\n";
-        $admin_message .= "メールアドレス: {$email}\n";
-        $admin_message .= "ユーザー名: {$username}\n";
-        $admin_message .= "支払方法: {$payment_method}\n";
-        if ($payment_method === 'bank_transfer') {
-            $admin_message .= "請求先住所: {$billing_address}\n";
-        }
-        $admin_message .= "申請日時: " . current_time('Y-m-d H:i:s') . "\n\n";
-        $admin_message .= "管理画面で確認してください。\n";
-        $admin_message .= "======================================\n";
-        $admin_message .= "AgencyNavi\n";
-        $admin_message .= "agencynavi@sakiyomi.co.jp\n";
-        $admin_message .= "https://www.agencynavi.com/\n";
-        
-        $admin_headers = ['Content-Type: text/plain; charset=UTF-8'];
-        $admin_email_sent = wp_mail($admin_email, $admin_subject, $admin_message, $admin_headers);
-
-        // Log email results
-        error_log('User email sent: ' . ($user_email_sent ? 'Yes' : 'No'));
-        error_log('Admin email sent: ' . ($admin_email_sent ? 'Yes' : 'No'));
-        
-        if ($user_email_sent && $admin_email_sent) {
-            error_log('Both emails sent successfully');
-            echo $lang === 'jp' ? 'success: 申込が完了しました。メールをご確認ください。ログインページに移動します。' : 'success: Application submitted successfully. Please check your email. Redirecting to login page...';
-        } elseif ($user_email_sent) {
-            error_log('Only user email sent successfully');
-            echo $lang === 'jp' ? 'success: 申込が完了しました。メールをご確認ください。（管理者通知は失敗しました）ログインページに移動します。' : 'success: Application submitted successfully. Please check your email. (Admin notification failed) Redirecting to login page...';
         } else {
-            error_log('Email sending failed');
-            echo $lang === 'jp' ? '申込の送信に失敗しました。' : 'Application submission failed.';
-        }
+            $fallback_message = "Dear {$full_name}\n\n";
+            $fallback_message .= "Thank you for applying for the Compliance Source (C Source) service.\n\n";
+            $fallback_message .= "To activate your account, please follow the instructions below to complete the payment process.\n\n";
+            if ($payment_method === 'credit_card') {
+                $fallback_message .= "＜For credit card payments＞\n";
+                $fallback_message .= "Please make your payment via this link.\n";
+                $fallback_message .= "https://buy.stripe.com/fZueVddwU54a8CVbEz5gd3I\n\n";
+            } elseif ($payment_method === 'paypal') {
+                $fallback_message .= "＜For PayPal payments＞\n";
+                $fallback_message .= "Please make your payment via this link.\n";
+                $fallback_message .= "https://www.paypal.com/ncp/payment/MNRME3WCL33KW\n\n";
+            } else {
+                $fallback_message .= "＜For bank transfer payments＞\n";
+                $fallback_message .= "Please make payment to the following account.\n";
+                $fallback_message .= "All fees associated with the payment will be your responsibility.\n";
+                $fallback_message .= "-----------------------------------------------------------------------------\n";
+                $fallback_message .= "Wire To: The Shoko Chukin Bank,Ltd. HACHIOJI OFFICE\n";
+                $fallback_message .= "（SWIFT code : SKCKJPJT) (Bank : 2004) (Branch : 132)\n";
+                $fallback_message .= "Account Number: 1106171\n";
+                $fallback_message .= "Name of Account: SAKIYOMI CO., LTD\n";
+                $fallback_message .= "-----------------------------------------------------------------------------\n\n";
+            }
+            }
+        $user_headers = array('Content-Type: text/plain; charset=UTF-8');
+        $user_email_sent = wp_mail($email, $user_subject, $fallback_message, $user_headers);
+    }
 
-        wp_die();
+    // Send notification email to admin
+        $admin_email = array('alert@sakiyomi.co.jp','goldentime0719@gmail.com');
+    $admin_subject = '【AgencyNavi】新しい申込がありました';
+    $admin_message = "新しい申込がありました。\n\n";
+    $admin_message .= "申請者: {$full_name}\n";
+    $admin_message .= "組織名: {$organization_name}\n";
+    $admin_message .= "所属・部署: {$department}\n";
+    $admin_message .= "メールアドレス: {$email}\n";
+    $admin_message .= "ユーザー名: {$username}\n";
+    $admin_message .= "支払方法: {$payment_method}\n";
+    if ($payment_method === 'bank_transfer') {
+        $admin_message .= "請求先住所: {$billing_address}\n";
+    }
+    $admin_message .= "申請日時: " . current_time('Y-m-d H:i:s') . "\n\n";
+    $admin_message .= "管理画面で確認してください。\n";
+    $admin_message .= "======================================\n";
+    $admin_message .= "AgencyNavi\n";
+    $admin_message .= "agencynavi@sakiyomi.co.jp\n";
+    $admin_message .= "https://www.agencynavi.com/\n";
+    
+    $admin_headers = ['Content-Type: text/plain; charset=UTF-8'];
+    $admin_email_sent = wp_mail($admin_email, $admin_subject, $admin_message, $admin_headers);
+
+    // Log email results
+    error_log('User email sent: ' . ($user_email_sent ? 'Yes' : 'No'));
+    error_log('Admin email sent: ' . ($admin_email_sent ? 'Yes' : 'No'));
+    
+    if ($user_email_sent && $admin_email_sent) {
+        error_log('Both emails sent successfully');
+        echo $lang === 'jp' ? 'success: 申込が完了しました。メールをご確認ください。ログインページに移動します。' : 'success: Application submitted successfully. Please check your email. Redirecting to login page...';
+    } elseif ($user_email_sent) {
+        error_log('Only user email sent successfully');
+        echo $lang === 'jp' ? 'success: 申込が完了しました。メールをご確認ください。（管理者通知は失敗しました）ログインページに移動します。' : 'success: Application submitted successfully. Please check your email. (Admin notification failed) Redirecting to login page...';
+    } else {
+        error_log('Email sending failed');
+        echo $lang === 'jp' ? '申込の送信に失敗しました。' : 'Application submission failed.';
+    }
+
+    wp_die();
     } else {
         // Non-logged-in flow: emails already sent successfully; respond success
         echo $lang === 'jp' ? 'success: 申込が完了しました。メールをご確認ください。ログインページに移動します。' : 'success: Application submitted successfully. Please check your email. Redirecting to login page...';
@@ -2431,11 +2431,36 @@ function an_approve_application_handler() {
 	// Remove pending record
 	unset($pending[$token]);
 	an_save_pending_applications($pending);
-	// Notify applicant of account creation
-	$subject = $data['lang'] === 'jp' ? '【AgencyNavi】アカウントが有効化されました' : '【AgencyNavi】Your account has been activated';
+	// Notify applicant of registration approval (not activation)
+	$subject = $data['lang'] === 'jp' ? '【AgencyNavi】登録が承認されました' : '【AgencyNavi】Your registration has been approved';
 	$message = ($data['lang'] === 'jp')
-		? ( $data['full_name'] . " 様\n\nCompliance Source(C Source)サービスのアカウントの有効化を行いました。\n以降、ログインが可能です。\n\nWebsite: " . home_url('/') . "\n" )
-		: ( 'Dear ' . $data['full_name'] . "\n\nYour Compliance Source (C Source) account has been activated.\nYou can now log in.\n\nWebsite: " . home_url('/') . "\n" );
+		? ( $data['full_name'] . " 様\n\nCompliance Source(C Source)サービスへの会員登録が承認されました。\nお支払いが確認でき次第、アカウントを有効化いたします（有効化後に別途通知が届きます）。\n\nWebsite: " . home_url('/') . "\n" )
+		: ( 'Dear ' . $data['full_name'] . "\n\nYour registration for the Compliance Source (C Source) service has been approved.\nOnce your payment is confirmed, we will activate your account (you will receive a separate notification).\n\nWebsite: " . home_url('/') . "\n" );
 	wp_mail($data['email'], $subject, $message, array('Content-Type: text/plain; charset=UTF-8'));
 	wp_die('Application approved and user created successfully.');
 }
+
+add_action('pre_user_query', function($user_search) {
+    global $pagenow;
+
+    // ユーザー管理ページ以外では処理しない
+    if ($pagenow === 'users.php') {
+        global $wpdb;
+        
+        // Show administrators and users with account_expiration meta
+        $user_search->query_where = str_replace(
+            'WHERE 1=1',
+            "WHERE 1=1 AND (
+                {$wpdb->users}.ID IN (
+                    SELECT user_id FROM {$wpdb->usermeta} 
+                    WHERE meta_key = '{$wpdb->prefix}capabilities' 
+                    AND meta_value LIKE '%administrator%'
+                ) OR {$wpdb->users}.ID IN (
+                    SELECT user_id FROM {$wpdb->usermeta} 
+                    WHERE meta_key = 'account_expiration'
+                )
+            )",
+            $user_search->query_where
+        );
+    }
+});

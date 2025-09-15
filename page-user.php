@@ -76,7 +76,26 @@ if (isset($_POST['delete_user'], $_POST['user_id'], $_POST['users_mgmt_nonce']) 
 }
 
 get_header();
-$users = get_users();
+
+$admins = get_users(array(
+	'role__in' => array('administrator')
+));
+
+$exp_users = get_users(array(
+	'meta_key' => 'account_expiration',
+	'meta_compare' => 'EXISTS'
+));
+
+// Merge and de-duplicate by ID
+$seen = array();
+$users = array();
+foreach (array_merge($admins, $exp_users) as $u) {
+	if (!isset($seen[$u->ID])) {
+		$users[] = $u;
+		$seen[$u->ID] = true;
+	}
+}
+
 $roles = wp_roles()->roles;
 ?>
 

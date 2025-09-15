@@ -31,10 +31,10 @@ if ( array_intersect( array( 'administrator', 'contributor' ), $roles ) ) {
 	if ( $exp_ts && $exp_ts >= $now_ts ) {
 		$days = floor( ( $exp_ts - $now_ts ) / DAY_IN_SECONDS );
 	}
-} elseif ( in_array( 'subscriber', $roles, true ) ) {
-	$status = 'nonactive';
-	$days = '';
-} else {
+	} elseif ( in_array( 'subscriber', $roles, true ) ) {
+		$status = 'approved';
+		$days = '';
+	} else {
 	// Fallback to expiration-based status if role is neither of the above
 	if ( $exp_ts ) {
 		if ( $exp_ts >= $now_ts ) {
@@ -71,8 +71,10 @@ if ( array_intersect( array( 'administrator', 'contributor' ), $roles ) ) {
           <?php if ( $days !== '' ) : ?>
             <span class="meta" data-en="(days overdue)" data-jp="（超過日数）">(days overdue)</span> <strong><?php echo esc_html( $days ); ?></strong>
           <?php endif; ?>
-        <?php elseif ( $status === 'nonactive' ) : ?>
-          <span class="badge badge--nonactive" data-en="Nonactive" data-jp="未有効">Nonactive</span>
+        		<?php elseif ( $status === 'approved' ) : ?>
+		  <span class="badge badge--nonactive" data-en="Approved" data-jp="承認済み">Approved</span>
+		<?php elseif ( $status === 'nonactive' ) : ?>
+		  <span class="badge badge--nonactive" data-en="Nonactive" data-jp="未有効">Nonactive</span>
         <?php else : ?>
           <span class="badge" data-en="Unknown" data-jp="不明">Unknown</span>
         <?php endif; ?>
